@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Giordano Burri, computer science student at SDU in Vejle, Denmark. Automation, small tools, and the occasional Bluetooth runestone.">
+<meta property="og:title" content="Giordano Burri">
+<meta property="og:description" content="Computer science student in Vejle, Denmark. Looking for a student job, about 15 hours a week.">
+<meta property="og:image" content="https://giordanoburri.com/me.jpg">
+<meta property="og:url" content="https://giordanoburri.com/">
+<link rel="canonical" href="https://giordanoburri.com/">
+<link rel="icon" href="me-sq.jpg">
+<title>Giordano Burri</title>
+<style>
+/* Layout: one narrow left-aligned column, contacts pinned to the bottom of the first screen. No web fonts, no libraries. */
+:root {
+  --bg:     #F3F4F5;
+  --text:   #4D5258;
+  --strong: #111417;
+  --muted:  #868C93;
+  --rule:   #B9BEC4;
+  --hover:  #1F5C80;
+
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg:     #101214;
+    --text:   #A2A8AF;
+    --strong: #ECEEF0;
+    --muted:  #6D737A;
+    --rule:   #4A5057;
+    --hover:  #7DB4D6;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg:     #101214;
+  --text:   #A2A8AF;
+  --strong: #ECEEF0;
+  --muted:  #6D737A;
+  --rule:   #4A5057;
+  --hover:  #7DB4D6;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+
+html, body { height: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.page {
+  min-height: 100%;
+  max-width: 36rem;
+  padding-left: max(24px, env(safe-area-inset-left, 0px));
+  padding-right: max(24px, env(safe-area-inset-right, 0px));
+  padding-block: clamp(48px, 14vh, 128px) 40px;
+  margin-left: clamp(0px, 12vw, 160px);
+  display: flex;
+  flex-direction: column;
+}
+
+.avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 12px;
+  display: block;
+  object-fit: cover;
+  margin-bottom: 18px;
+  background: var(--rule);
+}
+
+h1 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--strong);
+  margin: 0 0 14px;
+}
+
+p { margin: 0 0 14px; max-width: 34em; }
+p.quiet { color: var(--muted); font-size: 0.94rem; }
+
+a {
+  color: var(--strong);
+  text-decoration: underline;
+  text-decoration-color: var(--rule);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: color .15s ease, text-decoration-color .15s ease;
+}
+a:hover { color: var(--hover); text-decoration-color: var(--hover); }
+a:focus-visible { outline: 2px solid var(--hover); outline-offset: 3px; border-radius: 2px; }
+
+.label {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  color: var(--muted);
+  letter-spacing: 0.01em;
+}
+
+/* ---------- work ---------- */
+.work { margin-top: 26px; }
+.work .label { display: block; margin-bottom: 10px; }
+.work ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.work li {
+  display: grid;
+  grid-template-columns: 12rem 1fr;
+  gap: 2px 16px;
+  align-items: baseline;
+  transition: opacity .2s ease;
+}
+.work li a { font-family: var(--mono); font-size: 0.86rem; justify-self: start; }
+.work li.more a { color: var(--muted); }
+.work li span { font-size: 0.94rem; min-width: 0; }
+
+@media (hover: hover) {
+  .work ul:hover li:not(:hover) { opacity: 0.4; }
+}
+
+/* ---------- contacts ---------- */
+.contacts {
+  margin-top: auto;
+  padding-top: 56px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 18px;
+  font-size: 0.86rem;
+}
+.contacts a {
+  color: var(--muted);
+  text-decoration: none;
+}
+.contacts a:hover, .contacts a:focus-visible { color: var(--strong); text-decoration: underline; text-decoration-color: var(--rule); }
+.contacts .val { display: none; }
+.contacts a:hover .key, .contacts a:focus-visible .key { display: none; }
+.contacts a:hover .val, .contacts a:focus-visible .val { display: inline; }
+
+@media (max-width: 560px) {
+  .page { margin-left: 0; padding-block: 44px 32px; }
+  .work li { grid-template-columns: 1fr; }
+  .contacts { gap: 6px 13px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<main class="page">
+
+  <img class="avatar" src="me-sq.jpg" width="56" height="56" alt="Giordano Burri">
+
+  <h1>Giordano Burri</h1>
+
+  <p>I study computer science at SDU in Vejle, Denmark. I'm originally from Perugia, Italy.</p>
+
+  <p>I like technology that fits into the way people already work and quietly takes the repetitive parts off their hands, so they have more time to think and make things.</p>
+
+  <p>Right now I work part-time, remotely, for <a href="https://www.beamide.com">Beamide</a>, a small radiation-testing company in Italy, where I automated how sales offers get made and sent. Before I moved here I ran the IT side of <a href="https://perugia.esn.it/">ESN Perugia</a>, a student association with around fifty volunteers.</p>
+
+  <p class="quiet">I'm looking for a student job in and around Vejle, or remote, about 15 hours a week.</p>
+
+  <section class="work" aria-labelledby="work-label">
+    <span class="label" id="work-label">[work]</span>
+    <ul>
+      <li><a href="https://github.com/koba2002/offer-pipeline">offer-pipeline</a><span>Builds commercial offers from database rows, waits for a person to approve them, then emails the client.</span></li>
+      <li><a href="https://github.com/koba2002/esn-activity">esn-activity</a><span>Registers ESN events on the European activities platform by filling in the web form, so a volunteer only has to check it and click Save.</span></li>
+      <li><a href="https://github.com/koba2002/google-workspace-contact-sync">contact-sync</a><span>Keeps fifty people's phone contacts in sync with a membership spreadsheet, every night, and refuses to run on a bad download.</span></li>
+      <li class="more"><a href="https://github.com/koba2002">more on github</a><span></span></li>
+    </ul>
+  </section>
+
+  <footer class="contacts">
+    <span class="label">[contacts]</span>
+    <a id="c-mail" data-enc="YnVycmlnaW9yZGFub0BnbWFpbC5jb20=" data-scheme="mailto"><span class="key">email</span><span class="val"></span></a>
+    <a id="c-tel" data-enc="KzQ1IDUwIDIxIDQyIDU5" data-scheme="tel"><span class="key">phone</span><span class="val"></span></a>
+    <a href="https://github.com/koba2002"><span class="key">github</span><span class="val">koba2002</span></a>
+    <a href="https://www.linkedin.com/in/giordano-burri-4b4731406"><span class="key">linkedin</span><span class="val">in/giordano-burri</span></a>
+    <a href="cv.pdf"><span class="key">cv</span><span class="val">cv.pdf</span></a>
+  </footer>
+
+</main>
+
+<script>
+(function () {
+  ["c-mail", "c-tel"].forEach(function (id) {
+    var a = document.getElementById(id);
+    if (!a) return;
+    var v;
+    try { v = atob(a.getAttribute("data-enc")); } catch (e) { return; }
+    var scheme = a.getAttribute("data-scheme");
+    a.href = scheme + ":" + (scheme === "tel" ? v.replace(/\s+/g, "") : v);
+    a.querySelector(".val").textContent = v;
+    a.setAttribute("aria-label", (scheme === "tel" ? "Phone " : "Email ") + v);
+  });
+})();
+</script>
+</body>
+</html>
