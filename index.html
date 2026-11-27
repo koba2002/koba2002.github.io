@@ -138,7 +138,7 @@ a:focus-visible { outline: 2px solid var(--hover); outline-offset: 3px; border-r
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: 6px 18px;
+  gap: 6px 22px;
   font-size: 0.86rem;
 }
 .contacts a {
@@ -185,11 +185,11 @@ a:focus-visible { outline: 2px solid var(--hover); outline-offset: 3px; border-r
 
   <footer class="contacts">
     <span class="label">[contacts]</span>
-    <a id="c-mail" data-enc="YnVycmlnaW9yZGFub0BnbWFpbC5jb20=" data-scheme="mailto"><span class="key">email</span><span class="val"></span></a>
-    <a id="c-tel" data-enc="KzQ1IDUwIDIxIDQyIDU5" data-scheme="tel"><span class="key">phone</span><span class="val"></span></a>
-    <a href="https://github.com/koba2002"><span class="key">github</span><span class="val">koba2002</span></a>
-    <a href="https://www.linkedin.com/in/giordano-burri-4b4731406"><span class="key">linkedin</span><span class="val">in/giordano-burri</span></a>
     <a href="cv.pdf"><span class="key">cv</span><span class="val">cv.pdf</span></a>
+    <a href="https://github.com/koba2002"><span class="key">github</span><span class="val">koba2002</span></a>
+    <a href="https://www.linkedin.com/in/giordano-burri-4b4731406"><span class="key">linkedin</span><span class="val">giordano-burri</span></a>
+    <a id="c-tel" data-enc="KzQ1IDUwIDIxIDQyIDU5" data-show="NTAgMjEgNDIgNTk=" data-scheme="tel"><span class="key">phone</span><span class="val"></span></a>
+    <a id="c-mail" data-enc="YnVycmlnaW9yZGFub0BnbWFpbC5jb20=" data-scheme="mailto"><span class="key">email</span><span class="val"></span></a>
   </footer>
 
 </main>
@@ -203,7 +203,8 @@ a:focus-visible { outline: 2px solid var(--hover); outline-offset: 3px; border-r
     try { v = atob(a.getAttribute("data-enc")); } catch (e) { return; }
     var scheme = a.getAttribute("data-scheme");
     a.href = scheme + ":" + (scheme === "tel" ? v.replace(/\s+/g, "") : v);
-    a.querySelector(".val").textContent = v;
+    var shown = a.getAttribute("data-show");
+    a.querySelector(".val").textContent = shown ? atob(shown) : v;
     a.setAttribute("aria-label", (scheme === "tel" ? "Phone " : "Email ") + v);
   });
 })();
